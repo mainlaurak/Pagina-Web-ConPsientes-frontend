@@ -1,0 +1,166 @@
+/* GENERAL */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #9BAA87;
+  padding: 12px 16px;
+  /* position: sticky; */
+  /* top: 0; */
+  /* z-index: 100; */
+    /* width: 100%; */
+  /* max-width: 100%; */
+  /* box-sizing: border-box; */
+}
+
+/* LOGO */
+.logo {
+  height: 50px;
+}
+
+/* DESKTOP LINKS */
+.linksDesktop {
+  display: flex;
+  gap: 22px;
+  list-style: none;
+}
+
+.linksDesktop a {
+  text-decoration: none;
+  font-size: 20px;
+  font-weight: 600;
+  color: #3F5060;
+}
+
+/* CONTENEDORES DE LOGO - BOTÓN - MENÚ */
+.left {
+  display: flex;
+  align-items: center;
+}
+
+.btnMobileCenter {
+  display: none;
+  background-color: #F8E6D5;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-weight: bold;
+  color: #3F5060;
+  margin: 0 auto;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .linksDesktop,
+  .btnDesktop {
+    display: none;
+  }
+
+  .btnMobileCenter {
+    display: block;
+  }
+
+  .navbar {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    column-gap: 10px;
+  }
+
+  .left {
+    grid-column: 1;
+  }
+
+  .btnMobileCenter {
+    grid-column: 2;
+    justify-self: center;
+  }
+
+  .burger {
+    display: flex;
+    grid-column: 3;
+  }
+}
+
+
+/* BOTON DESKTOP */
+.btnDesktop {
+  background-color: #F8E6D5;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 20px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* HAMBURGUESA (OCULTA EN DESKTOP) */
+.burger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  gap: 4px;
+}
+
+.line {
+  width: 25px;
+  height: 3px;
+  background-color: #4a644d;
+  border-radius: 2px;
+}
+
+/* MENU MOVIL (OCULTO) */
+.menuMobile {
+  position: absolute;
+  top: 70px;
+  right: 0;
+  width: 100%;
+  background: #9BAA87;
+  display: none;
+  flex-direction: column;
+  padding: 20px 0;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+  .menuMobile {
+  width: 100%;
+  max-width: 100%;
+  left: 0;
+  box-sizing: 
+  border-box;
+}
+
+
+.menuMobile a {
+  padding: 15px;
+  text-align: center;
+  text-decoration: none;
+  color: #3F5060;
+  font-weight: 600;
+}
+
+.btnMobile {
+  background-color: #F8E6D5;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 25px;
+  font-weight: bold;
+  margin: 15px auto;
+  display: block;
+}
+
+/* CUANDO ESTA ABIERTO */
+.open {
+  display: flex;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .linksDesktop,
+  .btnDesktop {
+    display: none;
+  }
+
+  .burger {
+    display: flex;
+  }
+}

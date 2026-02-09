@@ -1,0 +1,64 @@
+.servicioItem {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 24px;
+  align-items: start;
+  margin-bottom: 55px;
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.servicioItem img {
+  width: 130px;
+  height: 130px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.titulo {
+  background: #F7F3CC;
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-weight: 600;
+  color: #3F5060;
+  font-size: 15px;
+  margin-bottom: 10px;
+}
+
+.descripcion {
+  color: #3F5060;
+  font-size: 16px;
+  line-height: 1.55;
+  max-width: 520px;
+}
+
+/* 📱 Mejorado Responsive */
+@media (max-width: 750px) {
+
+  .servicioItem {
+    grid-template-columns: 1fr;
+    text-align: left;
+    gap: 16px;
+  }
+
+  .servicioItem img {
+    margin: 0 auto;
+    width: 160px;
+    height: 160px;
+  }
+
+  .titulo {
+    text-align: center;
+    display: block;
+    width: fit-content;
+    margin: 0 auto 10px;
+  }
+
+  .descripcion {
+    margin: 0 auto;
+    text-align: center;
+    max-width: 90%;
+  }
+}

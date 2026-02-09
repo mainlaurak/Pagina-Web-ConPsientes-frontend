@@ -1,0 +1,172 @@
+.section {
+  background: #f7f3ea;
+  padding: 32px 18px 60px;
+  font-family: "Quicksand", sans-serif;
+  font-weight: 500;
+}
+
+/* ✅ sin subrayado */
+.heading {
+  margin: 0 auto 18px;
+  max-width: 1100px;
+  font-weight: 700;
+  font-size: clamp(20px, 2.2vw, 26px);
+  color: #2f4656;
+  text-decoration: none !important;
+  border-bottom: none !important;
+}
+
+/* =========================================
+   VIEWPORT
+   - En desktop: encaja perfecto
+   - En móvil: hace ZOOM (se recorta un poco) para que el texto sea legible
+========================================= */
+.viewport {
+  --pad: clamp(10px, 3vw, 18px);
+  --baseW: 1100;
+  --baseH: 800;
+
+  /* ancho disponible */
+  --avail: calc(100vw - (var(--pad) * 2));
+
+  /* ✅ escala “fit” (encajar completo) */
+  --fit: min(1, calc(var(--avail) / (var(--baseW) * 1px)));
+
+  /* ✅ escala “zoom” (más grande, recorta bordes) — UNIVERSAL */
+  --zoom: clamp(0.55, calc(var(--avail) / 700px), 1);
+
+  /* usamos zoom en móvil y fit en desktop automáticamente */
+  --scale: var(--fit);
+
+  width: min(1100px, 100%);
+  margin: 0 auto;
+  position: relative;
+
+  /* altura reservada para que no se monte con otras secciones */
+  height: calc(var(--baseH) * 1px * var(--scale));
+}
+
+/* Stage base (1100x800) */
+.stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+
+  width: calc(var(--baseW) * 1px);
+  height: calc(var(--baseH) * 1px);
+
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+
+  transform: translate(-50%, -50%) scale(var(--scale));
+  transform-origin: center;
+}
+
+/* =========================================
+   CÍRCULOS DE TEXTO (base)
+========================================= */
+.card {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+
+  padding: 12%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+
+  z-index: 2;
+  overflow: hidden;
+}
+
+.card p {
+  margin: 0;
+  font-family: "Quicksand", sans-serif;
+  font-weight: 500;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #3f5060;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+/* Posiciones (base 1100x800) */
+.mision {
+  left: 165px;
+  top: 20px;
+}
+
+.vision {
+  left: 305px;
+  top: 310px;
+  width: 315px;
+  height: 315px;
+}
+
+/* =========================================
+   TU BLOQUE PEDIDO (se mantiene)
+========================================= */
+.textBlock h3 {
+  font-family: "Poppins", sans-serif;
+  font-size: 24px;
+  font-weight: 600;
+  color: #3f5060;
+  margin-bottom: 20px;
+}
+
+.textBlock p {
+  font-family: "Quicksand", sans-serif;
+  font-size: 16px;
+  color: #3f5060;
+  line-height: 1.7;
+  margin-bottom: 16px;
+}
+
+/* =========================================
+   ✅ MÓVIL: MISMO DISEÑO, PERO MÁS GRANDE
+   - Cambiamos scale a --zoom
+   - Permitimos recorte leve para ganar legibilidad
+========================================= */
+@media (max-width: 900px) {
+  .section {
+    padding: 22px 14px 40px;
+  }
+
+  .heading {
+    max-width: 100%;
+    font-size: 22px;
+    margin: 0 0 14px 0;
+  }
+
+  .viewport {
+    --scale: var(--zoom);
+
+    /* ✅ recortamos bordes para que se vea más grande */
+    overflow: hidden;
+    border-radius: 14px;
+
+    /* reservamos altura suficiente (zoom) */
+    height: calc(var(--baseH) * 1px * var(--scale));
+  }
+
+  /* ✅ subimos un poco el tamaño del texto para que se parezca al de arriba */
+  .card p {
+    font-size: 14.5px;
+    line-height: 1.65;
+  }
+}
+
+/* pantallas muy pequeñas: un poquito más de zoom */
+@media (max-width: 420px) {
+  .viewport {
+    --zoom: clamp(0.62, calc((100vw - 24px) / 620px), 1);
+  }
+  .card p {
+    font-size: 15px;
+    line-height: 1.7;
+  }
+}

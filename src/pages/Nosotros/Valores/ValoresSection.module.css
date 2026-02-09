@@ -1,0 +1,300 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
+
+:root {
+  --bg: #fbf8f2;
+
+  --title-bg: #f5d7d2;
+  --title-text: #2f3e52;
+
+  --hex-dark: #9cab86;
+  --hex-light: #c7d2b5;
+  --hex-desc: #eef2e3;
+
+  --desc-text: #5e6d80;
+
+  --shadow: 0 10px 18px rgba(0, 0, 0, 0.1);
+  --shadow-soft: 0 8px 14px rgba(0, 0, 0, 0.08);
+}
+
+.section {
+  background: var(--bg);
+  padding: 40px 16px 70px;
+  font-family: "Poppins", sans-serif;
+}
+
+.container {
+  max-width: 1050px;
+  margin: 0 auto;
+}
+
+/* Título pill */
+.titleWrap {
+  display: inline-block;
+  background: var(--title-bg);
+  border-radius: 18px;
+  padding: 18px 26px;
+  margin: 0 auto 40px;
+}
+
+.title {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--title-text);
+  letter-spacing: -0.2px;
+}
+
+/* GRID */
+.grid {
+  display: grid;
+  grid-template-columns: 230px 230px 230px 230px;
+
+  /* ✅ antes 140px (muy bajo) => se sobreponían */
+  grid-auto-rows: 170px;
+
+  /* ✅ más aire vertical */
+  gap: 28px 26px;
+
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+/* HEX BASE */
+.hex {
+  width: 210px;
+  height: 230px;
+  clip-path: polygon(25% 6%, 75% 6%, 100% 50%, 75% 94%, 25% 94%, 0% 50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+/* Titles */
+.hexTitle {
+  background: var(--hex-dark);
+  box-shadow: var(--shadow);
+  padding: 18px;
+}
+
+.hexTitle span {
+  white-space: pre-line;
+  font-size: 16px;
+  font-weight: 600;
+  color: #2f3e52;
+  line-height: 1.2;
+}
+
+.hexTitleLight {
+  background: var(--hex-light);
+  box-shadow: var(--shadow);
+  padding: 18px;
+}
+
+.hexTitleLight span {
+  white-space: pre-line;
+  font-size: 16px;
+  font-weight: 600;
+  color: #2f3e52;
+  line-height: 1.2;
+}
+
+/* Descriptions */
+.hexDesc {
+  background: var(--hex-desc);
+  box-shadow: var(--shadow-soft);
+  padding: 18px 18px 16px;
+}
+
+.hexDesc p {
+  margin: 0;
+  font-size: 11.5px;
+  font-weight: 400;
+  color: var(--desc-text);
+  line-height: 1.35;
+}
+
+/* Images */
+.hexImg {
+  padding: 0;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.hexImg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* POSICIONES (desktop tipo Figma) */
+
+/* Col 1 */
+.posA {
+  grid-column: 1;
+  grid-row: 1;
+  transform: translateY(-10px);
+}
+.posB {
+  grid-column: 1;
+  grid-row: 2;
+  transform: translateY(-26px);
+}
+.posC {
+  grid-column: 1;
+  grid-row: 3;
+  transform: translateY(-12px);
+}
+.posD {
+  grid-column: 1;
+  grid-row: 4;
+  transform: translateY(-4px);
+}
+
+/* Col 2 */
+.posE {
+  grid-column: 2;
+  grid-row: 1;
+  transform: translateY(14px);
+}
+.posF {
+  grid-column: 2;
+  grid-row: 2;
+  transform: translateY(-6px);
+}
+.posG {
+  grid-column: 2;
+  grid-row: 3;
+  transform: translateY(22px);
+}
+.posH {
+  grid-column: 2;
+  grid-row: 4;
+  transform: translateY(10px);
+}
+
+/* Col 3 */
+.posI {
+  grid-column: 3;
+  grid-row: 1;
+  transform: translateY(-2px);
+}
+.posJ {
+  grid-column: 3;
+  grid-row: 2;
+  transform: translateY(-18px);
+}
+.posK {
+  grid-column: 3;
+  grid-row: 3;
+  transform: translateY(10px);
+}
+.posL {
+  grid-column: 3;
+  grid-row: 4;
+  transform: translateY(26px);
+}
+.posM {
+  grid-column: 3;
+  grid-row: 5;
+  transform: translateY(8px);
+}
+
+/* Col 4 */
+.posN {
+  grid-column: 4;
+  grid-row: 2;
+  transform: translateY(-10px);
+}
+.posO {
+  grid-column: 4;
+  grid-row: 4;
+  transform: translateY(18px);
+}
+.posP {
+  grid-column: 4;
+  grid-row: 5;
+  transform: translateY(0px);
+}
+
+/* ✅ TABLET: 2 columnas, sin offsets, SIN sobreposición */
+@media (max-width: 1050px) {
+  .grid {
+    grid-template-columns: repeat(2, 230px);
+
+    /* ✅ mayor que el alto del hex (230px) */
+    grid-auto-rows: 240px;
+
+    column-gap: 26px;
+    row-gap: 34px;
+  }
+
+  /* ✅ quita offsets */
+  .posA,
+  .posB,
+  .posC,
+  .posD,
+  .posE,
+  .posF,
+  .posG,
+  .posH,
+  .posI,
+  .posJ,
+  .posK,
+  .posL,
+  .posM,
+  .posN,
+  .posO,
+  .posP {
+    transform: none !important;
+  }
+
+  .hex {
+    margin-bottom: 6px;
+  }
+}
+
+/* ✅ MOBILE: 1 columna, con aire y legibilidad */
+@media (max-width: 520px) {
+  .title {
+    font-size: 22px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+
+    /* ✅ deja que el contenido defina altura */
+    grid-auto-rows: auto;
+
+    row-gap: 26px;
+    justify-items: center;
+  }
+
+  .hex {
+    width: 240px;
+    height: 260px;
+    margin-bottom: 10px;
+  }
+
+  /* ✅ quita offsets sí o sí */
+  .posA,
+  .posB,
+  .posC,
+  .posD,
+  .posE,
+  .posF,
+  .posG,
+  .posH,
+  .posI,
+  .posJ,
+  .posK,
+  .posL,
+  .posM,
+  .posN,
+  .posO,
+  .posP {
+    transform: none !important;
+  }
+}
